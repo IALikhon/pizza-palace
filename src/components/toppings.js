@@ -7,7 +7,7 @@ export default function Toppings() {
   const toppings = useStore((store) => store.toppings, shallow)
 
   return (
-    <div className="mt-2 border bg-white/10 rounded-2xl capitalize">
+    <div className=" border bg-white/10 rounded-2xl capitalize">
       {toppings.map((top, ind) => (
         <div key={ind}>
           <div className="flex border-b">

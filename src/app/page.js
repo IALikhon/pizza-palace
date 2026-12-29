@@ -16,7 +16,13 @@ export default function Home() {
         </div>
       </main>
 
-      <div className="md:absolute md:right-20">
+      <div className="md:absolute md:right-20 flex flex-col items-center">
+        <span className="border-b border-dashed text-center mb-3">
+          <h1 className="text-4xl font-bold">Choose Toppings</h1>
+          <p className="font-light text-sm mb-2">
+            Drag or select to make your pizza
+          </p>
+        </span>
         <Toppings />
       </div>
     </div>
