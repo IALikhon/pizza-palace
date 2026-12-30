@@ -1,55 +1,93 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-export const useStore = create(
-  persist((set) => ({
-    toppings : [{
-          cheeses: [
-            {
-              name: "cheesey",
-              img: "/ingridients/cheesey.png",
-            },
-            {
-              name: "mozzarella",
-              img: "/ingridients/mozzarella.png",
-            },
-            {
-              name: "seven cheese",
-              img: "/ingridients/seven cheese.png",
-            },
-          ],
-    
-          meats: [
-            {
-              name: "chiken",
-              img: "/ingridients/chiken.png",
-            },
-            {
-              name: "beef peparoni",
-              img: "/ingridients/beef peparoni.png",
-            },
-            {
-              name: "beef",
-              img: "/ingridients/beef.png",
-            },
-          ],
-    
-          vegies: [
-            {
-              name: "mushroom",
-              img: "/ingridients/mushroom.png",
-            },
-            {
-              name: "BBQ mushroom",
-              img: "/ingridients/BBQ mushroom.png",
-            },
-            {
-              name: "vegie",
-              img: "/ingridients/peparoni&bellpaper.png",
-            },
-          ],
-        },],
-    cheakOut : [],
-    
-  })),
-);
+export const BASE_LAYER_ID = 1;
+const BASE_LAYER = {
+  id: BASE_LAYER_ID,
+  name: "Base Layer",
+  img: "/ingridients/base.jpeg",
+  price: 15,
+};
+
+export const useStore = create((set) => ({
+  toppings: [
+    {
+      cheeses: [
+        {
+          name: "cheesey",
+          img: "/ingridients/cheesey.png",
+          price: 10,
+        },
+        {
+          name: "mozzarella",
+          img: "/ingridients/mozzarella.png",
+          price: 10,
+        },
+        {
+          name: "seven cheese",
+          img: "/ingridients/seven cheese.png",
+          price: 10,
+        },
+      ],
+
+      meats: [
+        {
+          name: "chicken",
+          img: "/ingridients/chicken.png",
+          price: 10,
+        },
+        {
+          name: "beef peparoni",
+          img: "/ingridients/beef peparoni.png",
+          price: 10,
+        },
+        {
+          name: "beef",
+          img: "/ingridients/beef.png",
+          price: 10,
+        },
+      ],
+
+      vegies: [
+        {
+          name: "mushroom",
+          img: "/ingridients/mushroom.png",
+          price: 10,
+        },
+        {
+          name: "BBQ mushroom",
+          img: "/ingridients/BBQ mushroom.png",
+          price: 10,
+        },
+        {
+          name: "vegie",
+          img: "/ingridients/peparoni&bellpaper.png",
+          price: 10,
+        },
+      ],
+    },
+  ],
+  builds: [BASE_LAYER],
+  checkOut: [],
+
+  add: (name, img, price) => {
+    set((state) => ({
+      builds: [
+        ...state.builds,
+        {
+          id: crypto.randomUUID(),
+          name: name,
+          img: img,
+          price: price,
+        },
+      ],
+    }));
+  },
+
+  delete: (id) => {
+    set((state) => ({
+      builds: state.builds.filter((item) => item.id !== id),
+    }));
+  },
+
+}));
