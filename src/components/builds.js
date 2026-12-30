@@ -6,7 +6,7 @@ export default function Builds() {
   const build = useStore((store) => store.builds);
   const deleteItem = useStore((state) => state.delete);
   return (
-    <div className="flex md:block items-center md;pt-8">
+    <div className="flex md:block items-center mt-5 md:mt-0">
       {build.map((item) => (
         <div
           key={item.id}

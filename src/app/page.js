@@ -40,7 +40,9 @@ export default function Home() {
         </div>
 
         <div className="md:ml-30 mt-6">
-          <button className="bg-red-800 hover:bg-red-700 rounded-md p-2">
+          <button
+            className="bg-red-800 hover:bg-red-700 rounded-md p-2"
+          >
             Place an Order
           </button>
         </div>
