@@ -1,5 +1,6 @@
 import { useStore } from "@/app/store";
 import { BASE_LAYER_ID } from "@/app/store";
+import { Trash2 } from "lucide-react";
 import Image from "next/image";
 
 export default function Builds() {
@@ -25,10 +26,10 @@ export default function Builds() {
 
           {item.id !== BASE_LAYER_ID && (
             <button
-              className="text-red-600"
+              className="text-red-600 hover:text-red-500"
               onClick={() => deleteItem(item.id)}
             >
-              Delete
+              <Trash2 />
             </button>
           )}
         </div>

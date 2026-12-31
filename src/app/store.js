@@ -94,5 +94,28 @@ export const useStore = create(
         builds: state.builds.filter((item) => item.id !== id),
       }));
     },
-  })),
+
+    placeOrder: (build, quantity) => {
+      set((state) => ({
+        checkOut: [
+          ...state.checkOut,{
+            build,
+            quantity
+          }
+        ]
+      }))
+    },
+
+    reset: () => {
+      set([{builds: BASE_LAYER}])
+    }
+  })),{
+    name: "Pizza-Store",
+    partialize: (state) => ({
+      builds: state.builds,
+      checkOut: state.checkOut,
+    }),
+    skipHydration: true,
+  },
+
 );
