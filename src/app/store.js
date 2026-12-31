@@ -70,6 +70,10 @@ export const useStore = create(
     ],
     builds: [BASE_LAYER],
     checkOut: [],
+    draggedItem: null,
+    setDraggedItem: (id) => {
+      set({ draggedItem: id });
+    },
 
     add: (name, img, price) => {
       set((state) => ({

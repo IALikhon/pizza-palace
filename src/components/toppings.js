@@ -6,6 +6,7 @@ export default function Toppings() {
   // State //
   const toppings = useStore((store) => store.toppings);
   const add = useStore((state) => state.add);
+  const setDraggedItem = useStore((state) => state.setDraggedItem)
 
   // Styles //
   const size = 70;
@@ -22,6 +23,9 @@ export default function Toppings() {
                 onClick={() => add(item.name, item.img, item.price)}
                 className="text-center mx-2 cursor-grab"
                 draggable
+                onDragStart={() =>
+                  setDraggedItem(item)
+                }
               >
                 <Image
                   alt={item.name}
@@ -43,6 +47,10 @@ export default function Toppings() {
                 onClick={() => add(item.name, item.img, item.price)}
                 className="text-center mx-2 cursor-grab "
                 draggable
+                                onDragStart={() =>
+                  setDraggedItem(item)
+                }
+
               >
                 <Image
                   alt={item.name}
@@ -64,6 +72,10 @@ export default function Toppings() {
                 onClick={() => add(item.name, item.img, item.price)}
                 className="text-center mx-2 pb-2 cursor-grab"
                 draggable
+                                onDragStart={() =>
+                  setDraggedItem(item)
+                }
+
               >
                 <Image
                   alt={item.name}
